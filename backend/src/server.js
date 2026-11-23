@@ -5,7 +5,7 @@ import app from "./app.js";
 const startServer = async () => {
   await connectDB();
   app.listen(config.port, () => {
-    console.log(`Servidor escuchando en el puerto ${config.port}`);
+    console.log(`API disponible en http://localhost:${config.port}/health`);
   });
 };
 
