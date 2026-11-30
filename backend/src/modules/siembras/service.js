@@ -16,10 +16,46 @@ export const service = createResourceService(Sowing, {
     const terrainId = data.terrainId ?? existing?.terrainId;
     const cropId = data.cropId ?? existing?.cropId;
     const areaHectares = data.areaHectares ?? existing?.areaHectares;
+    const nextStatus = data.status ?? existing?.status ?? "activa";
     const terrain = await ensureOwned(Terrain, terrainId, ownerId);
     await ensureOwned(Crop, cropId, ownerId);
 
-    if (terrain && areaHectares > terrain.areaHectares) {
+    if (nextStatus === "activa") {
+      const sowingStates = ["disponible", "en_preparacion", "sembrado"];
+      if (!terrain.active || !sowingStates.includes(terrain.status)) {
+        const error = new Error(
+          "El terreno no permite iniciar una siembra en su estado actual"
+        );
+        error.status = 409;
+        throw error;
+      }
+
+      const occupiedFilter = {
+        ownerId,
+        terrainId,
+        status: "activa"
+      };
+      if (existing?._id) {
+        occupiedFilter._id = { $ne: existing._id };
+      }
+
+      const occupiedRows = await Sowing.aggregate([
+        { $match: occupiedFilter },
+        { $group: { _id: null, total: { $sum: "$areaHectares" } } }
+      ]);
+      const occupiedArea = occupiedRows[0]?.total ?? 0;
+      const availableArea = Number(terrain.areaHectares) - occupiedArea;
+
+      if (areaHectares > availableArea) {
+        const error = new Error(
+          "El área sembrada no puede superar el área disponible del terreno"
+        );
+        error.status = 400;
+        throw error;
+      }
+    }
+
+    if (terrain && nextStatus !== "activa" && areaHectares > terrain.areaHectares) {
       const error = new Error("El área sembrada no puede superar el área del terreno");
       error.status = 400;
       throw error;

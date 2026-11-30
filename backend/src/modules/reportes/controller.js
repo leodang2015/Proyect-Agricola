@@ -40,7 +40,7 @@ export const getSummary = async (req, res) => {
     Sowing.countDocuments({ ownerId }),
     Sowing.countDocuments({
       ownerId,
-      status: { $in: ["sembrada", "en_crecimiento"] }
+      status: "activa"
     }),
     Cost.aggregate([
       { $match: costFilter },

@@ -20,7 +20,7 @@ const sowingSchema = new mongoose.Schema(
       required: true,
       index: true
     },
-    areaHectares: { type: Number, required: true, min: 0.0001 },
+    areaHectares: { type: Number, required: true, min: 0.005 },
     plantedAt: { type: Date, required: true },
     expectedHarvestAt: { type: Date },
     status: {

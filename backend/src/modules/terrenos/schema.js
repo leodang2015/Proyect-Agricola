@@ -3,7 +3,7 @@ import Joi from "joi";
 const fields = {
   name: Joi.string().trim().min(2).max(120),
   location: Joi.string().trim().max(250).allow(""),
-  areaHectares: Joi.number().positive(),
+  areaHectares: Joi.number().min(0.005),
   description: Joi.string().trim().max(1000).allow(""),
   status: Joi.string().valid(
     "disponible",

@@ -4,7 +4,7 @@ const objectId = Joi.string().hex().length(24);
 const fields = {
   terrainId: objectId,
   cropId: objectId,
-  areaHectares: Joi.number().positive(),
+  areaHectares: Joi.number().min(0.005),
   plantedAt: Joi.date().iso(),
   expectedHarvestAt: Joi.date().iso().allow(null),
   status: Joi.string().valid(

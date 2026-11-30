@@ -20,7 +20,7 @@ test("sowing requires valid owned-resource identifiers and positive area", () =>
   const invalid = sowingSchemas.create.validate({
     terrainId: "not-an-object-id",
     cropId: "507f1f77bcf86cd799439011",
-    areaHectares: 0,
+    areaHectares: 0.004,
     plantedAt: "2026-03-01"
   });
   const valid = sowingSchemas.create.validate({

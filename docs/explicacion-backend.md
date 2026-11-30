@@ -260,8 +260,11 @@ Base: `/api/siembras`
 
 Campos obligatorios al crear: `terrainId`, `cropId`, `areaHectares` y
 `plantedAt`. También se pueden enviar `expectedHarvestAt`, `status` y `notes`.
-El terreno y el cultivo deben pertenecer al usuario y el área sembrada no puede
-superar el área disponible del terreno.
+El terreno y el cultivo deben pertenecer al usuario. El terreno debe estar
+activo y permitir siembra según su estado. El área nueva no puede superar el
+área disponible después de descontar las siembras activas existentes.
+Las áreas se registran en hectáreas y el mínimo admitido es `0.005` ha
+(50 m²), adecuado para cultivos bajo cubierta o protegidos.
 
 Los estados admitidos son `activa`, `finalizada`, `liquidada` y `cancelada`.
 Una siembra liquidada no puede volver a estados anteriores.

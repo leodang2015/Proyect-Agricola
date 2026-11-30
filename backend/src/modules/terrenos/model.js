@@ -10,7 +10,7 @@ const terrainSchema = new mongoose.Schema(
     },
     name: { type: String, required: true, trim: true, maxlength: 120 },
     location: { type: String, trim: true, maxlength: 250 },
-    areaHectares: { type: Number, required: true, min: 0.0001 },
+    areaHectares: { type: Number, required: true, min: 0.005 },
     description: { type: String, trim: true, maxlength: 1000 },
     status: {
       type: String,

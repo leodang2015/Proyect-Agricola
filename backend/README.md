@@ -47,9 +47,13 @@ CRUD admiten `GET /` con paginación `page` y `limit` (máximo 100), `POST /`,
 `{ data }`; los listados también incluyen `pagination`.
 
 Las referencias a terrenos, cultivos y siembras deben pertenecer al usuario
-autenticado. No se permite sembrar un área superior al área del terreno ni
-eliminar registros que todavía tengan cosechas, costos o trazabilidad
-asociados.
+autenticado. Una siembra solo puede iniciarse en un terreno activo y con un
+estado que permita sembrar; el área nueva no puede exceder el área disponible
+después de descontar las siembras activas existentes. No se permite eliminar
+registros que todavía tengan cosechas, costos o trazabilidad asociados.
+
+Las áreas se representan en hectáreas. Para cultivos protegidos, el área mínima
+permitida es `0.005` hectáreas, equivalente a 50 m².
 
 Los roles disponibles son `administrador`, `tecnico`, `operario` y
 `productor`. Los terrenos usan los estados `disponible`, `en_preparacion`,

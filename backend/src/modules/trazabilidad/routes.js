@@ -4,7 +4,9 @@ import { schemas } from "./schema.js";
 import { validate } from "../../middlewares/validate.js";
 import Joi from "joi";
 
-const router = createResourceRoutes(controller, schemas);
+const router = createResourceRoutes(controller, schemas, {
+  mutatingRoles: ["administrador", "tecnico", "operario"]
+});
 const sowingIdSchema = Joi.object({
   sowingId: Joi.string().hex().length(24).required()
 });
