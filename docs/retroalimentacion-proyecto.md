@@ -8,7 +8,37 @@ Pendiente de integrar.
 
 ### Punto 2 - Recorrido funcional básico
 
-Pendiente de integrar.
+#### Alcance
+
+Este entregable define el recorrido para demostrar el ingreso autenticado al
+sistema y el registro y consulta de un terreno, un cultivo y una siembra
+relacionados. La evidencia principal será que la siembra creada referencia los
+identificadores del terreno y del cultivo registrados durante el recorrido.
+
+#### Pasos del recorrido
+
+1. Iniciar sesión y obtener un token JWT.
+2. Consultar el perfil autenticado para confirmar que la cuenta tiene rol
+   `administrador` o `tecnico`.
+3. Registrar un terreno y consultar el registro mediante su ID.
+4. Registrar un cultivo y consultar el registro mediante su ID.
+5. Crear una siembra con los IDs del terreno y cultivo anteriores.
+6. Consultar la siembra y verificar que ambos campos relacionados corresponden
+   a los registros creados. Consultar nuevamente el terreno para mostrar que
+   una siembra activa actualiza su estado a `sembrado`.
+
+#### Condiciones para que el recorrido sea válido
+
+- Todas las operaciones protegidas se realizan con el mismo usuario y token.
+- El rol `productor` no puede crear terrenos, cultivos ni siembras; estas
+  operaciones requieren `administrador` o `tecnico`.
+- El terreno debe estar activo y disponible para siembra.
+- El área de la siembra debe ser menor o igual al área disponible del terreno.
+- Se deben usar los IDs generados en esta ejecución, no los IDs ilustrativos
+  de otras capturas.
+
+La guía con las solicitudes, cuerpos JSON, verificaciones y evidencias que se
+deben capturar está en [recorrido-funcional-basico.md](./recorrido-funcional-basico.md).
 
 ### Punto 3 - Reglas y correcciones
 
